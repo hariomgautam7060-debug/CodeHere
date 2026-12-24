@@ -322,6 +322,8 @@ const register = async (req, res) => {
         res.cookie("token", token, {
             httpOnly: true,
             maxAge: 60 * 60 * 1000,
+            sameSite: 'none',
+            secure: true,
         });
 
         const reply = {
@@ -386,6 +388,8 @@ const login = async (req, res) => {
         res.cookie("token", token, {
             httpOnly: true,
             maxAge: 60 * 60 * 1000,
+            sameSite: 'none',
+            secure: true,
         });
 
         return res.status(200).json({
@@ -481,6 +485,8 @@ const adminregister = async (req, res) => {
         res.cookie("token", token, {
             httpOnly: true,
             maxAge: 60 * 60 * 1000,
+            sameSite: 'none',
+            secure: true,
         });
 
         const userResponse = user.toObject();
@@ -538,3 +544,4 @@ module.exports = {
     adminregister,
     deleteProfile,
 };
+
