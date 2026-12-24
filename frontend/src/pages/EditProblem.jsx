@@ -42,7 +42,7 @@ const EditProblem = () => {
   useEffect(() => {
     const fetchProblem = async () => {
       try {
-        const response = await axios.get(`http://localhost:3000/problem/${id}`, {
+        const response = await axios.get(`https://codehere-qtpq.onrender.com/problem/${id}`, {
           withCredentials: true
         });
         const data = response.data.problem;
@@ -161,7 +161,7 @@ const EditProblem = () => {
         testCases: formData.testCases.filter(tc => tc.input && tc.expectedOutput)
       };
 
-      await axios.put(`http://localhost:3000/problem/update/${id}`, cleanedData, {
+      await axios.put(`https://codehere-qtpq.onrender.com/problem/update/${id}`, cleanedData, {
         withCredentials: true
       });
 

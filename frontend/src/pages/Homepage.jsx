@@ -56,7 +56,7 @@ const Homepage = () => {
   const fetchProblems = async () => {
     try {
       setLoading(true);
-      const response = await axios.get('http://localhost:3000/problem/all', {
+      const response = await axios.get('https://codehere-qtpq.onrender.com/problem/all', {
         withCredentials: true
       });
       setProblems(response.data.problems || []);
@@ -75,7 +75,7 @@ const Homepage = () => {
   const fetchUserStats = async () => {
     try {
       // 1️⃣ Solved Problems
-      const solvedRes = await axios.get('http://localhost:3000/problem/solvedproblembyuser', {
+      const solvedRes = await axios.get('https://codehere-qtpq.onrender.com/problem/solvedproblembyuser', {
         withCredentials: true
       });
       
@@ -88,7 +88,7 @@ const Homepage = () => {
       // 2️⃣ Acceptance Rate (Dummy for now)
       let acceptanceRate = 0;
       try {
-        const acceptanceRes = await axios.get('http://localhost:3000/submission/acceptance', {
+        const acceptanceRes = await axios.get('https://codehere-qtpq.onrender.com/submission/acceptance', {
           withCredentials: true
         });
         acceptanceRate = acceptanceRes.data.acceptanceRate || 0;
@@ -99,7 +99,7 @@ const Homepage = () => {
       // 3️⃣ Ranking (Dummy for now)
       let ranking = 0;
       try {
-        const rankingRes = await axios.get('http://localhost:3000/user/ranking', {
+        const rankingRes = await axios.get('https://codehere-qtpq.onrender.com/user/ranking', {
           withCredentials: true
         });
         ranking = rankingRes.data.ranking || 0;
@@ -110,7 +110,7 @@ const Homepage = () => {
       // 4️⃣ Streak (Dummy for now)
       let streak = 0;
       try {
-        const streakRes = await axios.get('http://localhost:3000/submission/streak', {
+        const streakRes = await axios.get('https://codehere-qtpq.onrender.com/submission/streak', {
           withCredentials: true
         });
         streak = streakRes.data.streak || 0;
@@ -161,7 +161,7 @@ const Homepage = () => {
 
   const handleLogout = async () => {
     try {
-      await axios.post('http://localhost:3000/user/logout', {}, { withCredentials: true });
+      await axios.post('https://codehere-qtpq.onrender.com/user/logout', {}, { withCredentials: true });
     } catch (error) {
       console.log('Logout API error:', error);
     }

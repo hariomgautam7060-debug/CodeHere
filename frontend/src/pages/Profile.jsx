@@ -55,7 +55,7 @@ const Profile = () => {
       setLoading(true);
 
       // ✅ 1. Get solved problems from backend
-      const solvedRes = await axios.get('http://localhost:3000/problem/solvedproblembyuser', {
+      const solvedRes = await axios.get('https://codehere-qtpq.onrender.com/problem/solvedproblembyuser', {
         withCredentials: true
       });
 
@@ -76,7 +76,7 @@ const Profile = () => {
         const localSolved = JSON.parse(localStorage.getItem('solvedProblems') || '[]');
         if (localSolved.length > 0) {
           // Fetch all problems to get details
-          const allRes = await axios.get('http://localhost:3000/problem/all', {
+          const allRes = await axios.get('https://codehere-qtpq.onrender.com/problem/all', {
             withCredentials: true
           });
           const allProblems = allRes.data.problems || [];
@@ -108,7 +108,7 @@ const Profile = () => {
       let totalSub = 0;
       let accepted = 0;
       try {
-        const subRes = await axios.get('http://localhost:3000/submission/my', {
+        const subRes = await axios.get('https://codehere-qtpq.onrender.com/submission/my', {
           withCredentials: true
         });
         submissionsData = subRes.data.submissions || [];
@@ -124,7 +124,7 @@ const Profile = () => {
       // ✅ 4. Get streak
       let streak = 0;
       try {
-        const streakRes = await axios.get('http://localhost:3000/submission/streak', {
+        const streakRes = await axios.get('https://codehere-qtpq.onrender.com/submission/streak', {
           withCredentials: true
         });
         streak = streakRes.data.streak || 0;
@@ -133,7 +133,7 @@ const Profile = () => {
       // ✅ 5. Get ranking
       let ranking = 0;
       try {
-        const rankingRes = await axios.get('http://localhost:3000/user/ranking', {
+        const rankingRes = await axios.get('https://codehere-qtpq.onrender.com/user/ranking', {
           withCredentials: true
         });
         ranking = rankingRes.data.ranking || 0;
@@ -182,7 +182,7 @@ const Profile = () => {
 
   const handleUpdateProfile = async () => {
     try {
-      await axios.put('http://localhost:3000/user/profile', profileData, {
+      await axios.put('https://codehere-qtpq.onrender.com/user/profile', profileData, {
         withCredentials: true
       });
       alert('✅ Profile updated successfully!');

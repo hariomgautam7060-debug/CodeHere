@@ -55,7 +55,7 @@ const AdminDashboard = () => {
     setLoading(true);
     
     // ✅ Yeh change karo - "/problem/all"
-    const problemsRes = await axios.get('http://localhost:3000/problem/all', {
+    const problemsRes = await axios.get('https://codehere-qtpq.onrender.com/problem/all', {
       withCredentials: true
     });
     setProblems(problemsRes.data.problems || []);
@@ -77,7 +77,7 @@ const AdminDashboard = () => {
   
   try {
     // ✅ Yeh URL use karo
-    await axios.delete(`http://localhost:3000/problem/${selectedProblem._id}`, {
+    await axios.delete(`https://codehere-qtpq.onrender.com/problem/${selectedProblem._id}`, {
       withCredentials: true
     });
     

@@ -41,7 +41,7 @@ const ProblemDetail = () => {
   useEffect(() => {
     const fetchProblem = async () => {
       try {
-        const response = await axios.get(`http://localhost:3000/problem/${id}`, {
+        const response = await axios.get(`https://codehere-qtpq.onrender.com/problem/${id}`, {
           withCredentials: true
         });
         const data = response.data.problem;
@@ -76,7 +76,7 @@ const ProblemDetail = () => {
   // ✅ Fetch chat history
   const fetchChat = async () => {
     try {
-      const response = await axios.get(`http://localhost:3000/chat/${id}`, {
+      const response = await axios.get(`https://codehere-qtpq.onrender.com/chat/${id}`, {
         withCredentials: true
       });
       setChatMessages(response.data.chat?.messages || []);
@@ -97,7 +97,7 @@ const ProblemDetail = () => {
 
     try {
       const response = await axios.post(
-        `http://localhost:3000/chat/${id}`,
+        `https://codehere-qtpq.onrender.com/chat/${id}`,
         { message: userMsg },
         { withCredentials: true }
       );
@@ -121,7 +121,7 @@ const ProblemDetail = () => {
   const handleClearChat = async () => {
     if (!confirm('Clear all chat messages?')) return;
     try {
-      await axios.delete(`http://localhost:3000/chat/${id}`, {
+      await axios.delete(`https://codehere-qtpq.onrender.com/chat/${id}`, {
         withCredentials: true
       });
       setChatMessages([]);
@@ -155,7 +155,7 @@ const ProblemDetail = () => {
 
     try {
       const response = await axios.post(
-        'http://localhost:3000/submission',
+        'https://codehere-qtpq.onrender.com/submission',
         {
           problemId: id,
           language: language,
@@ -240,7 +240,7 @@ const ProblemDetail = () => {
 
     try {
       const response = await axios.post(
-        'http://localhost:3000/submission/run',
+        'https://codehere-qtpq.onrender.com/submission/run',
         {
           problemId: id,
           language: language,
